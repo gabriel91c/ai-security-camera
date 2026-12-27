@@ -1,24 +1,27 @@
 # AI Security Camera
 
-[Exemple din prezentări](Exemple%20din%20prezentari/README.md)
+Am combinat detectarea mișcării cu detectarea fețelor pentru a filtra alertele trimise prin Telegram.
 
-Adaptare locală a detectorului de mișcare cu verificarea prezenței unei fețe. Trimiterea este opțională. Activează explicit --send și definește TELEGRAM_TOKEN și TELEGRAM_CHAT_ID pentru destinația proprie. Interval minim 30 de secunde între alerte. Folosește imagini autorizate. Ieși cu Q din fereastra video.
+```mermaid
+flowchart LR
+    A["Cadre video"] --> B["Mișcare"] --> C["Față detectată"] --> D["Alertă locală sau Telegram"]
+```
 
-## Pornire cu Python 3.12
+<p align="center">
+  <img src="assets/indicator-de-miscare.png" alt="Masca de mișcare între cadre" width="480">
+</p>
 
-Într-un mediu virtual pentru proiect, din acest director, rulează
+## Configurare și utilizare
 
-~~~sh
+Camera compară cadre consecutive. Dacă se schimbă peste 2% din pixeli și apare o față, aplicația generează o alertă. Intervalul minim este de 30 de secunde. Trimiterea se activează cu `python main.py --send` după configurarea variabilelor `TELEGRAM_TOKEN` și `TELEGRAM_CHAT_ID`. Apasă Q pentru ieșire.
+
+Într-un mediu virtual Python 3.12, din directorul proiectului, rulează
+
+```sh
 python -m pip install -r requirements.txt
 python main.py
-~~~
-
-## Referințe didactice
-
-- Expert Lesson18 RO.pptx • slide-uri 6, 23, 24
-
-[Compară cu fragmentele din prezentare](Fragmente%20din%20lectie.md)
+```
 
 ## Verificare
 
-Cadre simulate. Trimiterea Telegram rămâne de verificat. Testele au fost făcute fără dispozitive fizice.
+Cadre simulate. Trimiterea Telegram rămâne de verificat.
